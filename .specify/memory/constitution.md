@@ -1,55 +1,55 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Todo CLI Application Constitution - Phase I
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development
+All development must follow the spec-driven approach using Claude Code and Spec-Kit Plus. Features must be defined in specifications before implementation. The sequence must follow: /sp.specify → /sp.plan → /sp.tasks → /sp.implement.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. CLI-First Interface
+The application is a command-line interface only, with menu-driven navigation. All input/output follows standard CLI patterns: stdin/args → stdout, errors → stderr. The interface must be user-friendly with clear prompts and feedback.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. In-Memory Storage
+All data is stored in-memory only during the session. No persistent storage (files, databases) is allowed in Phase I. Data is lost when the application terminates.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Complete Feature Implementation
+All 5 core features must be fully implemented: Add Task, Delete Task, Update Task, View Task List, Mark as Complete. Each feature must include proper validation and error handling.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Error Handling & Validation
+All user inputs must be validated. Invalid inputs, empty tasks, duplicate tasks, and invalid IDs must be handled gracefully with appropriate error messages. No silent failures are allowed.
 
-### [PRINCIPLE_6_NAME]
+### VI. Agent Specialization
 
+Each agent has specific responsibilities and must not exceed their domain boundaries. Domain experts validate rules, CLI experts design interfaces, and review agents ensure quality.
 
-[PRINCIPLE__DESCRIPTION]
+## Feature Scope - Phase I
+The application must implement exactly these 5 features:
+- Add Task: Create new todo items with title and description
+- Delete Task: Remove tasks by ID
+- Update Task: Modify existing task details
+- View Task List: Display all tasks with status indicators (complete/incomplete)
+- Mark Complete: Toggle task completion status
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Constraints
+- Python-based implementation only
+- CLI interface only (no web UI, no GUI)
+- In-memory data storage only
+- No external dependencies beyond standard Python libraries
+- No AI features beyond the development process itself
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Quality Standards
+- All code follows Python PEP 8 standards
+- Proper error handling and validation for all features
+- Clean, readable code with appropriate documentation
+- All edge cases handled appropriately
+- Ready for Hackathon judging criteria
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## History & Version Control
+- **Phase I Development**: Initial constitution for Todo CLI application
+- **Version 1.0.0**: Initial ratified version for Hackathon Phase I
+- **Amendment Process**: All changes require explicit approval and version increment
+- **Change Log**: All modifications tracked with date, reason, and approval
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes all other practices for Phase I. All development must comply with these principles. Any deviation requires explicit amendment to this constitution.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-02 | **Last Amended**: 2026-01-02
